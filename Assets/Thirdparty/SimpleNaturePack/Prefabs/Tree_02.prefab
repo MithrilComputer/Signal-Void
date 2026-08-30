@@ -256,11 +256,11 @@ LODGroup:
     renderers:
     - renderer: {fileID: 5485172833262161395}
   - screenRelativeHeight: 0.05696553
-    fadeTransitionWidth: 0.022
+    fadeTransitionWidth: 0.039
     renderers:
     - renderer: {fileID: 1769123135647372774}
   - screenRelativeHeight: 0.028990781
-    fadeTransitionWidth: 0.822
+    fadeTransitionWidth: 0.148
     renderers:
     - renderer: {fileID: 8789672668308223796}
   m_Enabled: 1
