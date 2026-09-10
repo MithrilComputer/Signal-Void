@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 5914813129055443692}
   - component: {fileID: 7969346828894328000}
   - component: {fileID: 4294542906072599138}
+  - component: {fileID: 6209442870303218088}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -110,7 +111,27 @@ MonoBehaviour:
   airAcceleration: 1
   damping: 10
   airDamping: 0.005
-  isGrounded: 0
+--- !u!114 &6209442870303218088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 066457c790484b749b4ae440d001f509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNeeds
+  movementController: {fileID: 4294542906072599138}
+  maxCalories: 3000
+  restCaloriesDraw: 100
+  walkingCaloriesDraw: 250
+  runningCaloriesDraw: 650
+  maxThirst: 3000
+  restThirstDraw: 160
+  walkingThirstDraw: 360
+  runningThirstDraw: 800
 --- !u!1 &5363601366593672081
 GameObject:
   m_ObjectHideFlags: 0

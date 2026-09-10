@@ -30,8 +30,11 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Body Settings")]
 
-    [SerializeField]
-    bool isGrounded = false;
+
+    public bool IsRunning => isRunning;
+
+    public bool IsMoving { get; private set; } = false;
+
 
     private Vector3 currentVelocity = Vector3.zero;
 
@@ -58,19 +61,17 @@ public class PlayerMovementController : MonoBehaviour
         UpdateMovementVector();
 
         ApplyMovementVector();
-
-        isGrounded = characterController.isGrounded;
     }
 
     private void UpdateInput()
     {
-
-
         float horizontalInput = Input.GetAxisRaw("Horizontal");
         float verticalInput = Input.GetAxisRaw("Vertical");
 
         inputVector = new Vector3(horizontalInput, 0f, verticalInput);
         inputVector = Vector3.ClampMagnitude(inputVector, 1f);
+
+        IsMoving = inputVector.magnitude > 0.2;
 
         if (characterController.isGrounded)
         {
