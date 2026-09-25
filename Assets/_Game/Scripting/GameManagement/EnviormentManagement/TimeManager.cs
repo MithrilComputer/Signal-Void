@@ -33,7 +33,6 @@ public class TimeManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
 
         TimeOfDay = startHour;
     }

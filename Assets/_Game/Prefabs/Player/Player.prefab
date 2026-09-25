@@ -109,7 +109,7 @@ MonoBehaviour:
   crouchSpeed: 1
   acceleration: 25
   airAcceleration: 1
-  damping: 10
+  damping: 12
   airDamping: 0.005
 --- !u!114 &6209442870303218088
 MonoBehaviour:

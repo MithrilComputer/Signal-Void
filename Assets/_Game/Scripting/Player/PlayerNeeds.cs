@@ -5,6 +5,8 @@ public class PlayerNeeds : MonoBehaviour
     [SerializeField]
     private PlayerMovementController movementController;
 
+    private TimeManager timeManager = TimeManager.Instance;
+
     /// <summary>
     /// Normalized 0-1 hunger level
     /// </summary>
@@ -25,6 +27,11 @@ public class PlayerNeeds : MonoBehaviour
     /// </summary>
     public float ThirstLevel { get; private set; } = 2600f;
 
+
+    [Header("Time Settings")]
+
+    [SerializeField]
+    private float refreshTime = 0.5f;
 
     [Header("Hunger Settings")]
 
@@ -55,15 +62,68 @@ public class PlayerNeeds : MonoBehaviour
     [SerializeField]
     private float runningThirstDraw = 800f;
 
+    
+    private float previousTime = 0f;
+
+    private float dayTimeDelta = 0f;
+
+
+    private float timeKeep = 0f;
 
     void Start()
     {
-        
+        previousTime = timeManager.TimeOfDay;
     }
 
     // Update is called once per frame
     void Update()
     {
+        dayTimeDelta = Mathf.Clamp(Mathf.Max(timeManager.TimeOfDay - previousTime, 0f), 0f, 1f);
         
+        timeKeep += Time.deltaTime;
+
+        if (timeKeep < refreshTime)
+            return;
+
+        timeKeep = 0f;
+
+        if (movementController.IsRunning)
+        {
+            Calories -= dayTimeDelta * runningCaloriesDraw;
+            ThirstLevel -= dayTimeDelta * runningThirstDraw;
+            return;
+        }
+        else if (movementController.IsMoving)
+        {
+            Calories -= dayTimeDelta * walkingCaloriesDraw;
+            ThirstLevel -= dayTimeDelta * walkingThirstDraw;
+            return;
+        }
+        else
+        {
+            Calories -= dayTimeDelta * restCaloriesDraw;
+            ThirstLevel -= dayTimeDelta * restThirstDraw;
+        }
+
+        Calories = Mathf.Clamp(Calories, 0f, maxCalories);
+        ThirstLevel = Mathf.Clamp(ThirstLevel, 0f, maxThirst);
+
+        previousTime = timeManager.TimeOfDay;
+
+        Debug.Log($"Hunger: {Calories}, Thirst: {ThirstLevel},  Time Delta: {dayTimeDelta}");
+    }
+
+    public void AddThirst(float thirst)
+    {
+        ThirstLevel += thirst;
+
+        ThirstLevel = Mathf.Clamp(ThirstLevel, 0f, maxThirst);
+    }
+
+    public void AddCalories(float calories)
+    {
+        Calories += calories;
+
+        Calories = Mathf.Clamp(Calories, 0f, maxCalories);
     }
 }

@@ -94,7 +94,7 @@ public class PlayerMovementController : MonoBehaviour
             currentVelocity = Vector3.MoveTowards(
                 currentVelocity,
                 Vector3.zero,
-                trueDamping * Time.deltaTime
+                trueDamping * currentVelocity.magnitude * Time.deltaTime
             );
 
             return;
