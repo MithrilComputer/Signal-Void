@@ -36,13 +36,15 @@ public class PlayerTemperature : MonoBehaviour
     private float maxBodyTemperature = 40f;
 
     [SerializeField]
-    private float temperatureChangeRate = 0.5f;
+    private float temperatureChangeRate = 5f;
 
     [SerializeField]
-    private float indoorRecoveryRate = 1f;
+    private float indoorRecoveryRate = 5f;
 
 
     private float timeKeep = 0f;
+
+    private float previousTime = 0f;
 
 
     private void Start()
@@ -50,6 +52,8 @@ public class PlayerTemperature : MonoBehaviour
         levelManager = LevelManager.Instance;
         weatherManager = WeatherManager.Instance;
         timeManager = TimeManager.Instance;
+
+        previousTime = timeManager.TimeOfDay;
     }
 
     private void Update()
@@ -61,19 +65,24 @@ public class PlayerTemperature : MonoBehaviour
 
         timeKeep = 0f;
 
-        UpdateTemperature();
+        float dayTimeDelta = timeManager.TimeOfDay - previousTime;
 
-        Debug.Log($"Body Temperature: {BodyTemperature}");
+        if (dayTimeDelta < 0f)
+            dayTimeDelta += 1f;
+
+        UpdateTemperature(dayTimeDelta);
+
+        previousTime = timeManager.TimeOfDay;
     }
 
-    private void UpdateTemperature()
+    private void UpdateTemperature(float dayTimeDelta)
     {
         if (levelManager.IsInside)
         {
             BodyTemperature = Mathf.MoveTowards(
                 BodyTemperature,
                 normalBodyTemperature,
-                indoorRecoveryRate * refreshTime
+                indoorRecoveryRate * dayTimeDelta
             );
 
             return;
@@ -81,16 +90,16 @@ public class PlayerTemperature : MonoBehaviour
 
         float ambientTemperature = weatherManager.AmbientTemperature;
 
-        if (ambientTemperature < normalBodyTemperature)
-        {
-            float coldStrength = Mathf.InverseLerp(
-                normalBodyTemperature,
-                -40f,
-                ambientTemperature
-            );
+        float coldStrength = Mathf.InverseLerp(
+            normalBodyTemperature,
+            -40f,
+            ambientTemperature
+        );
 
-            BodyTemperature -= coldStrength * temperatureChangeRate * refreshTime;
-        }
+        BodyTemperature -=
+            coldStrength *
+            temperatureChangeRate *
+            dayTimeDelta;
 
         BodyTemperature = Mathf.Clamp(
             BodyTemperature,

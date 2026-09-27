@@ -128,9 +128,9 @@ MonoBehaviour:
   movementController: {fileID: 4294542906072599138}
   refreshTime: 0.5
   maxCalories: 3000
-  restCaloriesDraw: 100
-  walkingCaloriesDraw: 250
-  runningCaloriesDraw: 650
+  restCaloriesDraw: 1500
+  walkingCaloriesDraw: 2000
+  runningCaloriesDraw: 2500
   maxThirst: 3000
   restThirstDraw: 160
   walkingThirstDraw: 360
