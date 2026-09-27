@@ -43,6 +43,8 @@ GameObject:
   - component: {fileID: 7969346828894328000}
   - component: {fileID: 4294542906072599138}
   - component: {fileID: 6209442870303218088}
+  - component: {fileID: 1110643198366788327}
+  - component: {fileID: 1258715643160783218}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -124,6 +126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerNeeds
   movementController: {fileID: 4294542906072599138}
+  refreshTime: 0.5
   maxCalories: 3000
   restCaloriesDraw: 100
   walkingCaloriesDraw: 250
@@ -132,6 +135,37 @@ MonoBehaviour:
   restThirstDraw: 160
   walkingThirstDraw: 360
   runningThirstDraw: 800
+--- !u!114 &1110643198366788327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33b351793b6a625439e8c53026091be4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTemperature
+  refreshTime: 0.5
+  normalBodyTemperature: 37
+  minBodyTemperature: 30
+  maxBodyTemperature: 40
+  temperatureChangeRate: 0.5
+  indoorRecoveryRate: 1
+--- !u!114 &1258715643160783218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42b28471db1a3794a9b71b7a859ed98c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
 --- !u!1 &5363601366593672081
 GameObject:
   m_ObjectHideFlags: 0

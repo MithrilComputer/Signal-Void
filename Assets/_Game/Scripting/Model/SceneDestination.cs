@@ -1,3 +1,4 @@
+using UnityEditor.Build;
 using UnityEngine;
 
 namespace SignalVoid.Model
@@ -11,7 +12,11 @@ namespace SignalVoid.Model
         [SerializeField]
         private int spawnPointID;
 
+        [SerializeField]
+        private bool isInside;
+
         public GameScenes Scene => scene;
         public int SpawnPointID => spawnPointID;
+        public bool IsInside => isInside;
     }
 }

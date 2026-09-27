@@ -10,6 +10,8 @@ public class LevelManager : MonoBehaviour
 
     public static int targetSpawnPoint = 0;
 
+    public bool IsInside { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,12 +42,16 @@ public class LevelManager : MonoBehaviour
     {
         targetSpawnPoint = destination.SpawnPointID;
 
+        IsInside = destination.IsInside;
+
         SceneManager.LoadScene(destination.Scene.ToString());
     }
 
     public void LoadMainLevel()
     {
         targetSpawnPoint = 0;
+
+        IsInside = false;
 
         SceneManager.LoadScene("World");
     }

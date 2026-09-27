@@ -78,8 +78,6 @@ public class PlayerNeeds : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        dayTimeDelta = Mathf.Clamp(Mathf.Max(timeManager.TimeOfDay - previousTime, 0f), 0f, 1f);
-        
         timeKeep += Time.deltaTime;
 
         if (timeKeep < refreshTime)
@@ -87,17 +85,20 @@ public class PlayerNeeds : MonoBehaviour
 
         timeKeep = 0f;
 
+        dayTimeDelta = timeManager.TimeOfDay - previousTime;
+
+        if (dayTimeDelta < 0f)
+            dayTimeDelta += 1f;
+
         if (movementController.IsRunning)
         {
             Calories -= dayTimeDelta * runningCaloriesDraw;
             ThirstLevel -= dayTimeDelta * runningThirstDraw;
-            return;
         }
         else if (movementController.IsMoving)
         {
             Calories -= dayTimeDelta * walkingCaloriesDraw;
             ThirstLevel -= dayTimeDelta * walkingThirstDraw;
-            return;
         }
         else
         {
@@ -109,8 +110,6 @@ public class PlayerNeeds : MonoBehaviour
         ThirstLevel = Mathf.Clamp(ThirstLevel, 0f, maxThirst);
 
         previousTime = timeManager.TimeOfDay;
-
-        Debug.Log($"Hunger: {Calories}, Thirst: {ThirstLevel},  Time Delta: {dayTimeDelta}");
     }
 
     public void AddThirst(float thirst)
