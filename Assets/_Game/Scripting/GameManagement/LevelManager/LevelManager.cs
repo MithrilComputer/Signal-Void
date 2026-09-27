@@ -42,4 +42,11 @@ public class LevelManager : MonoBehaviour
 
         SceneManager.LoadScene(destination.Scene.ToString());
     }
+
+    public void LoadMainLevel()
+    {
+        targetSpawnPoint = 0;
+
+        SceneManager.LoadScene("World");
+    }
 }
