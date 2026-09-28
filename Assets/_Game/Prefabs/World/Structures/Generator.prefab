@@ -360,6 +360,10 @@ PrefabInstance:
       propertyPath: destination.scene
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7814982673320163746, guid: 77ed8e5bf21253d4d8492cf0669d608f, type: 3}
+      propertyPath: destination.isInside
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
