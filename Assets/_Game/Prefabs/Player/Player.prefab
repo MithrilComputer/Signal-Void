@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 6209442870303218088}
   - component: {fileID: 1110643198366788327}
   - component: {fileID: 1258715643160783218}
+  - component: {fileID: 2317267126145395714}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -166,6 +167,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+--- !u!114 &2317267126145395714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c5e895e9693d2d4aac9b1db2e462019, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldInteractionController
+  interactionOrigin: {fileID: 349651593389698654}
+  interactionDistance: 1
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &5363601366593672081
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +288,6 @@ GameObject:
   - component: {fileID: 2552151286124608876}
   - component: {fileID: 2162171099945408520}
   - component: {fileID: 5799669833061943366}
-  - component: {fileID: 4905093960505520598}
   m_Layer: 0
   m_Name: PlayerCamera
   m_TagString: Untagged
@@ -508,20 +525,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseLookService
   playerBody: {fileID: 5914813129055443692}
   lookSens: 2
---- !u!114 &4905093960505520598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9029543493493198905}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c5e895e9693d2d4aac9b1db2e462019, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldInteractionController
-  interactionOrigin: {fileID: 349651593389698654}
-  interactionDistance: 0.8
-  collisionMask:
-    serializedVersion: 2
-    m_Bits: 128

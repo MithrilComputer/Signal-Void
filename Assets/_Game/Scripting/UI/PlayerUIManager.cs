@@ -3,14 +3,13 @@ using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
 {
-    private GameObject playerInstance;
+    [Header("Sprites")]
 
-    private PlayerNeeds playerNeeds;
+    [SerializeField]
+    private Image interactIcon;
 
-    private PlayerTemperature playerTemperature;
 
-    private PlayerHealth playerHealth;
-
+    [Header("Sliders")]
 
     [SerializeField]
     private Slider healthBarSlider;
@@ -25,11 +24,26 @@ public class PlayerUIManager : MonoBehaviour
     private Slider temperatureSlider;
 
 
+    private GameObject playerInstance;
+
+    private PlayerNeeds playerNeeds;
+
+    private PlayerTemperature playerTemperature;
+
+    private PlayerHealth playerHealth;
+
+    private WorldInteractionController playerInteractionController;
+
+
     private float timeKeep = 0f;
 
     private bool updateReference = true;
 
-    // Update is called once per frame
+    private void Start()
+    {
+        UpdatePlayerReferences();
+    }
+
     void Update()
     {
         if (updateReference)
@@ -37,18 +51,20 @@ public class PlayerUIManager : MonoBehaviour
             UpdatePlayerReferences();
         }
 
-        if(playerInstance == null)
+        if (playerInstance == null)
         {
             updateReference = true;
             timeKeep = 0f;
             return;
         }
 
+        UpdateInteractIcon();
+
         timeKeep += Time.deltaTime;
 
-        if(timeKeep >= 1f)
+        if(timeKeep >= 0.5f)
         {
-            UpdateUI();
+            UpdateSliders();
             timeKeep = 0f;
         }
     }
@@ -63,11 +79,24 @@ public class PlayerUIManager : MonoBehaviour
         playerNeeds = playerInstance.GetComponent<PlayerNeeds>();
         playerTemperature = playerInstance.GetComponent<PlayerTemperature>();
         playerHealth = playerInstance.GetComponent<PlayerHealth>();
+        playerInteractionController = playerInstance.GetComponent<WorldInteractionController>();
 
         updateReference = false;
     }
 
-    private void UpdateUI()
+    private void UpdateInteractIcon()
+    {
+        if (playerInteractionController.HoveringOverInteractable)
+        {
+            interactIcon.enabled = true;
+        }
+        else
+        {
+            interactIcon.enabled = false;
+        }
+    }
+
+    private void UpdateSliders()
     {
         healthBarSlider.value = playerHealth.HealthNormalized;
         hungerBarSlider.value = playerNeeds.CaloriesNormalized;

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class WorldInteractionController : MonoBehaviour
 {
+    public bool HoveringOverInteractable { get; private set; }
+
     [SerializeField]
     private Transform interactionOrigin;
 
@@ -12,9 +14,13 @@ public class WorldInteractionController : MonoBehaviour
     [SerializeField]
     private LayerMask collisionMask;
 
+    private RaycastHit currentHitInfo;
+
     void Update()
     {
-        if(Input.GetMouseButtonDown(0))
+        UpdateRaycast();
+
+        if (Input.GetKeyDown(KeyCode.E))
         {
             Interact();
         }
@@ -22,19 +28,36 @@ public class WorldInteractionController : MonoBehaviour
 
     private void Interact()
     {
-        if (!Physics.Raycast(
+        if (!HoveringOverInteractable)
+            return;
+
+        IInteractable interactable = currentHitInfo.collider.GetComponent<IInteractable>();
+
+        interactable?.Interact();
+    }
+
+    private void UpdateRaycast()
+    {
+        if(!Physics.Raycast(
             interactionOrigin.position,
             interactionOrigin.forward,
-            out RaycastHit hitInfo,
+            out RaycastHit hitInfoOut,
             interactionDistance,
-            collisionMask, 
+            collisionMask,
             QueryTriggerInteraction.Collide))
         {
+            HoveringOverInteractable = false;
             return;
         }
 
-        IInteractable interactable = hitInfo.collider.GetComponent<IInteractable>();
+        if (hitInfoOut.collider.GetComponent<IInteractable>() == null)
+        {
+            HoveringOverInteractable = false;
+            return;
+        }
 
-        interactable?.Interact();
+        currentHitInfo = hitInfoOut;
+
+        HoveringOverInteractable = true;
     }
 }
