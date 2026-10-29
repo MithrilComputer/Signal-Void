@@ -1,3 +1,4 @@
+using Assets._Game.Scripting.GameManagement.SaveManager;
 using UnityEngine;
 
 public class PlayerTemperature : MonoBehaviour
@@ -54,6 +55,8 @@ public class PlayerTemperature : MonoBehaviour
         timeManager = TimeManager.Instance;
 
         previousTime = timeManager.TimeOfDay;
+
+        LoadState();
     }
 
     private void Update()
@@ -106,5 +109,20 @@ public class PlayerTemperature : MonoBehaviour
             minBodyTemperature,
             maxBodyTemperature
         );
+    }
+
+    private void LoadState()
+    {
+        BodyTemperature = SessionManager.Instance.State.BodyTemperature;
+    }
+
+    private void SaveState()
+    {
+        SessionManager.Instance.State.BodyTemperature = BodyTemperature;
+    }
+
+    private void OnDestroy()
+    {
+        SaveState();
     }
 }

@@ -1,3 +1,4 @@
+using Assets._Game.Scripting.GameManagement.SaveManager;
 using UnityEngine;
 
 public class PlayerNeeds : MonoBehaviour
@@ -15,7 +16,7 @@ public class PlayerNeeds : MonoBehaviour
     /// <summary>
     /// Hunger level in kcals
     /// </summary>
-    public float Calories { get; private set; } = 2200f;
+    public float Calories { get; private set; }
 
     /// <summary>
     /// Normalized 0-1 thirst level
@@ -25,7 +26,7 @@ public class PlayerNeeds : MonoBehaviour
     /// <summary>
     /// Thirst level in mls
     /// </summary>
-    public float ThirstLevel { get; private set; } = 2600f;
+    public float ThirstLevel { get; private set; }
 
 
     [Header("Time Settings")]
@@ -39,13 +40,13 @@ public class PlayerNeeds : MonoBehaviour
     private float maxCalories = 3000f;
 
     [SerializeField]
-    private float restCaloriesDraw = 100f;
+    private float restCaloriesDraw = 50f;
 
     [SerializeField]
-    private float walkingCaloriesDraw = 250f;
+    private float walkingCaloriesDraw = 100f;
 
     [SerializeField]
-    private float runningCaloriesDraw = 650f;
+    private float runningCaloriesDraw = 200f;
 
 
     [Header("Thirst Settings")]
@@ -54,7 +55,7 @@ public class PlayerNeeds : MonoBehaviour
     private float maxThirst = 3000f;
 
     [SerializeField]
-    private float restThirstDraw = 160f;
+    private float restThirstDraw = 65f;
 
     [SerializeField]
     private float walkingThirstDraw = 360f;
@@ -73,6 +74,8 @@ public class PlayerNeeds : MonoBehaviour
     void Start()
     {
         previousTime = timeManager.TimeOfDay;
+
+        LoadNeedValues();
     }
 
     // Update is called once per frame
@@ -124,5 +127,22 @@ public class PlayerNeeds : MonoBehaviour
         Calories += calories;
 
         Calories = Mathf.Clamp(Calories, 0f, maxCalories);
+    }
+
+    public void LoadNeedValues()
+    {
+        ThirstLevel = SessionManager.Instance.State.ThirstLevel;
+        Calories = SessionManager.Instance.State.Calories;
+    }
+
+    public void SaveNeedValues()
+    {
+        SessionManager.Instance.State.ThirstLevel = ThirstLevel;
+        SessionManager.Instance.State.Calories = Calories;
+    }
+
+    private void OnDestroy()
+    {
+        SaveNeedValues();
     }
 }

@@ -60,13 +60,7 @@ public class PlayerUIManager : MonoBehaviour
 
         UpdateInteractIcon();
 
-        timeKeep += Time.deltaTime;
-
-        if(timeKeep >= 0.5f)
-        {
-            UpdateSliders();
-            timeKeep = 0f;
-        }
+        UpdateSliders();
     }
 
     private void UpdatePlayerReferences()
