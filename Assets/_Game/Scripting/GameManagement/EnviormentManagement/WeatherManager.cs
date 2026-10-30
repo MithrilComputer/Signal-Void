@@ -2,10 +2,9 @@ using UnityEngine;
 
 public class WeatherManager : MonoBehaviour
 {
-    public static WeatherManager Instance { get; private set;}
-    
-    private TimeManager timeManager;
+    public static WeatherManager Instance { get; private set; }
 
+    private TimeManager timeManager;
 
     public float AmbientTemperature { get; private set; } = -5.5f;
 
@@ -47,6 +46,7 @@ public class WeatherManager : MonoBehaviour
         }
 
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -60,11 +60,8 @@ public class WeatherManager : MonoBehaviour
     {
         timeAccumulator += Time.deltaTime;
 
-        if (timeAccumulator >= 100000f)
-            timeAccumulator = 0f;
-
         weatherHarshness =
-            (Mathf.Cos(timeManager.TimeOfDay * Mathf.PI * 2f) + 1f) / 2f;
+            (Mathf.Cos(timeManager.NormalizedTimeOfDay * Mathf.PI * 2f) + 1f) / 2f;
 
         weatherHarshness *= Mathf.PerlinNoise(
             timeAccumulator * 0.01f,
@@ -82,18 +79,20 @@ public class WeatherManager : MonoBehaviour
         float speedX =
             Mathf.PerlinNoise(windChaos, GetOffsetSeed(10f)) * 2f - 1f;
 
-        float speedY =
-            Mathf.PerlinNoise(windChaos, GetOffsetSeed(100f)) * 2f - 1f;
-
         float speedZ =
             Mathf.PerlinNoise(windChaos, GetOffsetSeed(1000f)) * 2f - 1f;
 
-        WindVector = new Vector3(speedX, speedY, speedZ);
+        WindVector = new Vector3(speedX, 0f, speedZ);
 
         WindVector *=
             Mathf.PerlinNoise(windChaos, GetOffsetSeed(20f))
             * weatherHarshness
             * windMaxSpeed;
+
+        WindVector = Vector3.ClampMagnitude(
+            WindVector,
+            windMaxSpeed
+        );
 
         WindSpeed = WindVector.magnitude;
     }
@@ -106,7 +105,7 @@ public class WeatherManager : MonoBehaviour
         );
 
         float temperatureHarshness =
-            Mathf.Clamp01(weatherHarshness * 0.75f + noise * 0.25f);
+            Mathf.Clamp01(weatherHarshness * 1.5f + noise * 0.25f);
 
         AmbientTemperature = Mathf.Lerp(
             maxTemperature,
@@ -118,5 +117,11 @@ public class WeatherManager : MonoBehaviour
     private float GetOffsetSeed(float offset)
     {
         return seed + offset;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

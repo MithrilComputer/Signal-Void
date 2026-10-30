@@ -7,6 +7,7 @@ public class PlayerTemperature : MonoBehaviour
     private WeatherManager weatherManager;
     private TimeManager timeManager;
 
+
     /// <summary>
     /// Current player body temperature in Celsius.
     /// </summary>
@@ -82,6 +83,8 @@ public class PlayerTemperature : MonoBehaviour
 
     private void UpdateTemperature(float dayTimeDelta)
     {
+        float previousTemperature = BodyTemperature;
+
         if (levelManager.IsInside)
         {
             BodyTemperature = Mathf.MoveTowards(
@@ -111,6 +114,10 @@ public class PlayerTemperature : MonoBehaviour
             minBodyTemperature,
             maxBodyTemperature
         );
+
+        float temperatureDelta = BodyTemperature - previousTemperature;
+
+        Debug.Log($"Body Temp: {BodyTemperature:F3}°C | Delta: {temperatureDelta:+0.000;-0.000;0.000}°C");
     }
 
     private void LoadState()
