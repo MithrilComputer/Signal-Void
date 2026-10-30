@@ -40,13 +40,13 @@ public class PlayerNeeds : MonoBehaviour
     private float maxCalories = 3000f;
 
     [SerializeField]
-    private float restCaloriesDraw = 50f;
+    private float restCaloriesDraw = 100f;
 
     [SerializeField]
-    private float walkingCaloriesDraw = 100f;
+    private float walkingCaloriesDraw = 150f;
 
     [SerializeField]
-    private float runningCaloriesDraw = 200f;
+    private float runningCaloriesDraw = 220f;
 
 
     [Header("Thirst Settings")]
@@ -55,13 +55,13 @@ public class PlayerNeeds : MonoBehaviour
     private float maxThirst = 3000f;
 
     [SerializeField]
-    private float restThirstDraw = 65f;
+    private float restThirstDraw = 110f;
 
     [SerializeField]
-    private float walkingThirstDraw = 360f;
+    private float walkingThirstDraw = 160f;
 
     [SerializeField]
-    private float runningThirstDraw = 800f;
+    private float runningThirstDraw = 250f;
 
     
     private float previousTime = 0f;

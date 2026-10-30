@@ -8,22 +8,20 @@ public class PlayerTemperature : MonoBehaviour
     private TimeManager timeManager;
 
     /// <summary>
-    /// Current player body temperature in Celsius
+    /// Current player body temperature in Celsius.
     /// </summary>
     public float BodyTemperature { get; private set; } = 37f;
 
     /// <summary>
-    /// Normalized body temperature
+    /// Normalized body temperature.
     /// </summary>
     public float TemperatureNormalized =>
         Mathf.InverseLerp(minBodyTemperature, maxBodyTemperature, BodyTemperature);
-
 
     [Header("Time Settings")]
 
     [SerializeField]
     private float refreshTime = 0.5f;
-
 
     [Header("Temperature Settings")]
 
@@ -42,11 +40,12 @@ public class PlayerTemperature : MonoBehaviour
     [SerializeField]
     private float indoorRecoveryRate = 5f;
 
+    [SerializeField]
+    private float comfortableAmbientTemperature = 15f;
 
     private float timeKeep = 0f;
-
     private float previousTime = 0f;
-
+    private int previousDay = 1;
 
     private void Start()
     {
@@ -55,6 +54,7 @@ public class PlayerTemperature : MonoBehaviour
         timeManager = TimeManager.Instance;
 
         previousTime = timeManager.TimeOfDay;
+        previousDay = timeManager.Day;
 
         LoadState();
     }
@@ -68,14 +68,16 @@ public class PlayerTemperature : MonoBehaviour
 
         timeKeep = 0f;
 
-        float dayTimeDelta = timeManager.TimeOfDay - previousTime;
+        float dayTimeDelta =
+            (timeManager.Day - previousDay) * 24f +
+            (timeManager.TimeOfDay - previousTime);
 
-        if (dayTimeDelta < 0f)
-            dayTimeDelta += 1f;
+        dayTimeDelta = Mathf.Max(0f, dayTimeDelta);
 
         UpdateTemperature(dayTimeDelta);
 
         previousTime = timeManager.TimeOfDay;
+        previousDay = timeManager.Day;
     }
 
     private void UpdateTemperature(float dayTimeDelta)
@@ -87,22 +89,22 @@ public class PlayerTemperature : MonoBehaviour
                 normalBodyTemperature,
                 indoorRecoveryRate * dayTimeDelta
             );
-
-            return;
         }
+        else
+        {
+            float ambientTemperature = weatherManager.AmbientTemperature;
 
-        float ambientTemperature = weatherManager.AmbientTemperature;
+            float coldStrength = Mathf.InverseLerp(
+                comfortableAmbientTemperature,
+                -40f,
+                ambientTemperature
+            );
 
-        float coldStrength = Mathf.InverseLerp(
-            normalBodyTemperature,
-            -40f,
-            ambientTemperature
-        );
-
-        BodyTemperature -=
-            coldStrength *
-            temperatureChangeRate *
-            dayTimeDelta;
+            BodyTemperature -=
+                coldStrength *
+                temperatureChangeRate *
+                dayTimeDelta;
+        }
 
         BodyTemperature = Mathf.Clamp(
             BodyTemperature,
@@ -113,11 +115,18 @@ public class PlayerTemperature : MonoBehaviour
 
     private void LoadState()
     {
-        BodyTemperature = SessionManager.Instance.State.BodyTemperature;
+        BodyTemperature = Mathf.Clamp(
+            SessionManager.Instance.State.BodyTemperature,
+            minBodyTemperature,
+            maxBodyTemperature
+        );
     }
 
     private void SaveState()
     {
+        if (SessionManager.Instance == null)
+            return;
+
         SessionManager.Instance.State.BodyTemperature = BodyTemperature;
     }
 

@@ -129,13 +129,13 @@ MonoBehaviour:
   movementController: {fileID: 4294542906072599138}
   refreshTime: 0.5
   maxCalories: 3000
-  restCaloriesDraw: 500
-  walkingCaloriesDraw: 800
-  runningCaloriesDraw: 1600
+  restCaloriesDraw: 100
+  walkingCaloriesDraw: 150
+  runningCaloriesDraw: 220
   maxThirst: 3000
-  restThirstDraw: 600
-  walkingThirstDraw: 1000
-  runningThirstDraw: 1800
+  restThirstDraw: 110
+  walkingThirstDraw: 160
+  runningThirstDraw: 250
 --- !u!114 &1110643198366788327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,7 +152,7 @@ MonoBehaviour:
   normalBodyTemperature: 37
   minBodyTemperature: 30
   maxBodyTemperature: 40
-  temperatureChangeRate: 0.5
+  temperatureChangeRate: 1.2
   indoorRecoveryRate: 1
 --- !u!114 &1258715643160783218
 MonoBehaviour:

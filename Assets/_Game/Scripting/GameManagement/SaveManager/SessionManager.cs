@@ -20,6 +20,8 @@ namespace Assets._Game.Scripting.GameManagement.SaveManager
             Instance = this;
 
             State = new SessionState();
+
+
         }
 
 
