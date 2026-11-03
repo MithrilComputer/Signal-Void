@@ -3,6 +3,11 @@ using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
 {
+    [Header("Menu References")]
+
+    [SerializeField]
+    private GameObject objectivesMenuObject;
+
     [Header("Sprites")]
 
     [SerializeField]
@@ -46,6 +51,11 @@ public class PlayerUIManager : MonoBehaviour
 
     void Update()
     {
+        if(Input.GetKeyDown(KeyCode.G))
+        {
+            objectivesMenuObject.SetActive(!objectivesMenuObject.activeSelf);
+        }
+
         if (updateReference)
         {
             UpdatePlayerReferences();
