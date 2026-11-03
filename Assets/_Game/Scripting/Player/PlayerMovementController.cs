@@ -35,6 +35,10 @@ public class PlayerMovementController : MonoBehaviour
 
     public bool IsMoving { get; private set; } = false;
 
+    public bool IsGrounded => characterController.isGrounded;
+
+    public float CurrentSpeed => new Vector2(currentVelocity.x, currentVelocity.z).magnitude;
+
 
     private Vector3 currentVelocity = Vector3.zero;
 

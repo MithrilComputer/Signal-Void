@@ -39,9 +39,6 @@ public class PlayerUIManager : MonoBehaviour
 
     private WorldInteractionController playerInteractionController;
 
-
-    private float timeKeep = 0f;
-
     private bool updateReference = true;
 
     private void Start()
@@ -64,7 +61,6 @@ public class PlayerUIManager : MonoBehaviour
         if (playerInstance == null)
         {
             updateReference = true;
-            timeKeep = 0f;
             return;
         }
 

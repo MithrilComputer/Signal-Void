@@ -6,7 +6,7 @@ public class PlayerNeeds : MonoBehaviour
     [SerializeField]
     private PlayerMovementController movementController;
 
-    private TimeManager timeManager = TimeManager.Instance;
+    private readonly TimeManager timeManager = TimeManager.Instance;
 
     /// <summary>
     /// Normalized 0-1 hunger level

@@ -40,12 +40,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5914813129055443692}
+  - component: {fileID: 5324887459574176958}
   - component: {fileID: 7969346828894328000}
   - component: {fileID: 4294542906072599138}
   - component: {fileID: 6209442870303218088}
   - component: {fileID: 1110643198366788327}
   - component: {fileID: 1258715643160783218}
   - component: {fileID: 2317267126145395714}
+  - component: {fileID: 8185733138348354812}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -70,6 +72,58 @@ Transform:
   - {fileID: 5242811056706418304}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5324887459574176958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6440b56b4dfb764bbae0ff15909698b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets._Game.Scripting.Player.PlayerFootstepManager
+  movementController: {fileID: 4294542906072599138}
+  footstepMaterials:
+  - name: Snow
+    materials: []
+    terrainLayers:
+    - {fileID: 8574412962073106934, guid: e98e0d7b40e75dd4890a6680f4efd7f1, type: 2}
+    footstepSoundA: {fileID: 8300000, guid: 2f43fc782738b464b849e630802e61ea, type: 3}
+    footstepSoundB: {fileID: 8300000, guid: a48ed3a4c5cde3a4c9bb306dcc1696f1, type: 3}
+  - name: Dirt
+    materials: []
+    terrainLayers:
+    - {fileID: 8574412962073106934, guid: 3988f8df7a95fee449b517de6d9968ad, type: 2}
+    footstepSoundA: {fileID: 8300000, guid: ad5d34ef6834e654987db273cf08b715, type: 3}
+    footstepSoundB: {fileID: 8300000, guid: 96bbee8fc83146045b8cad21b6e3c6f7, type: 3}
+  - name: Metal
+    materials:
+    - {fileID: 2100000, guid: 9df6b9a88de1eae4fa5c09012de047f0, type: 2}
+    - {fileID: 2100000, guid: 559781515dad8ef40b97ccf34d387b91, type: 2}
+    - {fileID: 2100000, guid: 85da47930450ac84186e9ef91860c317, type: 2}
+    terrainLayers:
+    - {fileID: 8574412962073106934, guid: 3988f8df7a95fee449b517de6d9968ad, type: 2}
+    footstepSoundA: {fileID: 8300000, guid: d7ce88bad9b1e2c4884d995bbd49b576, type: 3}
+    footstepSoundB: {fileID: 8300000, guid: 8e46104015c302f48a0fcebc74ccdf2d, type: 3}
+  - name: Concrete
+    materials:
+    - {fileID: 2100000, guid: 6105a73f6f79c0d44a6530865f2ccf53, type: 2}
+    - {fileID: 2100000, guid: 8190455447dcac648999ffb1b5000910, type: 2}
+    - {fileID: 2100000, guid: c0315473a3a2195419d244815ada407b, type: 2}
+    terrainLayers: []
+    footstepSoundA: {fileID: 8300000, guid: c3fdc01bed8b210499765a3c625f3f53, type: 3}
+    footstepSoundB: {fileID: 8300000, guid: f988e20bc8a523f4c93406dd6d1e8dd9, type: 3}
+  - name: Ice
+    materials:
+    - {fileID: 2100000, guid: 9d6209f6351e6484c9d6978c1ff55e51, type: 2}
+    terrainLayers: []
+    footstepSoundA: {fileID: 8300000, guid: 26bf19dad6449af4dafd7cf8c55434e6, type: 3}
+    footstepSoundB: {fileID: 8300000, guid: 26bf19dad6449af4dafd7cf8c55434e6, type: 3}
+  defaultStepSound: {fileID: 8300000, guid: c3fdc01bed8b210499765a3c625f3f53, type: 3}
+  stepDistance: 3
+  pitchVariation: 0.1
 --- !u!143 &7969346828894328000
 CharacterController:
   m_ObjectHideFlags: 0
@@ -154,6 +208,7 @@ MonoBehaviour:
   maxBodyTemperature: 40
   temperatureChangeRate: 1.2
   indoorRecoveryRate: 1
+  comfortableAmbientTemperature: 15
 --- !u!114 &1258715643160783218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,6 +239,103 @@ MonoBehaviour:
   collisionMask:
     serializedVersion: 2
     m_Bits: 128
+--- !u!82 &8185733138348354812
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022923041080338008}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.18
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &5363601366593672081
 GameObject:
   m_ObjectHideFlags: 0
