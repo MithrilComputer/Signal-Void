@@ -1948,7 +1948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9031646834577699130, guid: accf0d638237b6d46871013c63ac8eb3, type: 3}
       propertyPath: startHour
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9031646834577699130, guid: accf0d638237b6d46871013c63ac8eb3, type: 3}
       propertyPath: sunObject
@@ -1956,7 +1956,7 @@ PrefabInstance:
       objectReference: {fileID: 410087039}
     - target: {fileID: 9031646834577699130, guid: accf0d638237b6d46871013c63ac8eb3, type: 3}
       propertyPath: dayLengthMins
-      value: 25
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

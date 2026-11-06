@@ -37,7 +37,14 @@ public class MouseLookService : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.G))
         {
-            Cursor.lockState = CursorLockMode.None;
+            if(Cursor.lockState == CursorLockMode.Locked)
+            {
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+            }
         }
     }
 }
